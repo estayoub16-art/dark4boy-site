@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dark4Boy 🎮</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* خلفية متحركة */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .container {
+      margin-top: 80px;
+    }
+
+    img {
+      width: 130px;
+      border-radius: 50%;
+      border: 3px solid #00f7ff;
+      box-shadow: 0 0 30px #00f7ff;
+    }
+
+    h1 {
+      color: #00f7ff;
+      text-shadow: 0 0 20px #00f7ff;
+    }
+
+    .btn {
+      display: block;
+      margin: 15px auto;
+      padding: 14px;
+      width: 240px;
+      border-radius: 15px;
+      background: #111;
+      color: white;
+      text-decoration: none;
+      border: 2px solid #00f7ff;
+      box-shadow: 0 0 10px #00f7ff;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #00f7ff;
+      color: black;
+      box-shadow: 0 0 30px #00f7ff;
+      transform: scale(1.05);
+    }
+
+    .yt { border-color: red; box-shadow: 0 0 10px red; }
+    .yt:hover { background: red; }
+
+    .kick { border-color: #53fc18; box-shadow: 0 0 10px #53fc18; }
+    .kick:hover { background: #53fc18; color: black; }
+
+  </style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+  <img src="yourphoto.jpg">
+  <h1>Dark4Boy 🔥</h1>
+
+  <a class="btn" href="https://www.instagram.com/dark4b0y/">Instagram 📸</a>
+  <a class="btn yt" href="https://www.youtube.com/@PAWER-d3m">YouTube 🎥</a>
+  <a class="btn kick" href="https://kick.com/dark4boy">Kick 🎮</a>
+
+</div>
+
+<script>
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2,
+    speed: Math.random() * 1
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#00f7ff";
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+
+    p.y += p.speed;
+    if (p.y > canvas.height) p.y = 0;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
